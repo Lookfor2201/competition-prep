@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env*
+*.xlsx
+学生训练看板.html
+players/

@@ -1,0 +1,87 @@
+{
+  "title": "竞赛训练记录提交",
+  "questions": [
+    {
+      "question_id": "tr1",
+      "question": "队员编号（与入训登记一致，每次只填一项技能）",
+      "type": "input"
+    },
+    {
+      "question_id": "tr2",
+      "question": "训练开始时间",
+      "type": "dateTime"
+    },
+    {
+      "question_id": "tr3",
+      "question": "实际训练时长（分钟）",
+      "type": "numberInput"
+    },
+    {
+      "question_id": "tr4",
+      "question": "赛项全称（与入训登记一致）",
+      "type": "input"
+    },
+    {
+      "question_id": "tr5",
+      "question": "本次训练的技能名称（与技能评估表一致）",
+      "type": "input"
+    },
+    {
+      "question_id": "tr6",
+      "question": "具体实操项目与目标",
+      "type": "input"
+    },
+    {
+      "question_id": "tr7",
+      "question": "训练工单编号（没有可留空）",
+      "type": "input"
+    },
+    {
+      "question_id": "tr8",
+      "question": "本人完成的步骤与分工",
+      "type": "input"
+    },
+    {
+      "question_id": "tr9",
+      "question": "完成评价（按本次实际表现选择）",
+      "type": "select",
+      "selects": [
+        {
+          "select_id": "level0",
+          "value": "0 未能完成关键步骤"
+        },
+        {
+          "select_id": "level1",
+          "value": "1 在指导下完成部分步骤"
+        },
+        {
+          "select_id": "level2",
+          "value": "2 在指导下完成任务"
+        },
+        {
+          "select_id": "level3",
+          "value": "3 独立完成并达到要求"
+        },
+        {
+          "select_id": "level4",
+          "value": "4 独立稳定达标并能解释或排查问题"
+        }
+      ]
+    },
+    {
+      "question_id": "tr10",
+      "question": "验收结果与依据（例如用时、误差、通过项数）",
+      "type": "input"
+    },
+    {
+      "question_id": "tr11",
+      "question": "作品或证据编号（选填）",
+      "type": "input"
+    },
+    {
+      "question_id": "tr12",
+      "question": "遇到的问题和下次改进计划",
+      "type": "input"
+    }
+  ]
+}

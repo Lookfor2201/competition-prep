@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学生训练看板 · 竞训空间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#192742;font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;--blue:#315fea;--muted:#697992}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0}button:hover,a:hover{color:var(--blue)}a{text-decoration:none;color:inherit}
+.wrap{max-width:1392px;margin:auto;padding:0 4%}header{background:white;border-bottom:1px solid #e3e8f1}header .wrap,.row,nav,.brand,.tools,.name{display:flex;align-items:center;gap:12px}header .wrap{height:68px;gap:5%}.brand{font-size:19px;font-weight:750;letter-spacing:1px;white-space:nowrap}nav{height:100%;gap:26px}nav button{height:100%;border-bottom:3px solid transparent;padding:4px 5px 0;color:#61708a;white-space:nowrap}nav .on{color:var(--blue);border-color:currentColor;font-weight:bold}.end{margin-left:auto}.muted,small{color:var(--muted);font-size:13px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#18b899;margin-right:7px}h1{font-size:27px;letter-spacing:.5px;margin:0 0 3px}h2{font-size:17px;margin:0} .intro{margin:26px 0 21px}.btn,input,select{border:1px solid #dce3ee;background:#fff;border-radius:8px;padding:9px 13px;font-size:13px}.btn{display:inline-flex;gap:8px;align-items:center}.cards,.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:20px}.box{background:white;border:1px solid #e4e9f2;box-shadow:0 3px 9px #20355504;border-radius:15px;min-width:0;padding:21px 23px}.metric{position:relative;overflow:hidden;padding:19px 22px}.metric>div{position:relative}.metric b,.big{font:700 35px/1.4 Arial;letter-spacing:-1px}.metric span{margin-left:7px;font-size:13px}.metric .label{color:#52637d;font-weight:500}.metric:first-child{background:linear-gradient(115deg,#244fdb,#487bff);color:white;border:0}.metric:first-child .label,.metric:first-child small{color:#e5edff}.sym{position:absolute;top:18px;right:20px;border-radius:12px;padding:10px;display:flex}.wave{position:absolute;right:0;bottom:0;width:67%;height:90%}.icon{width:20px;height:20px;vertical-align:middle;flex:none}.charts{grid-template-columns:1.8fr 1fr}.legend{display:flex;gap:15px;font-size:12px;color:#657690}.legend i{width:10px;height:10px;display:inline-block;margin-right:6px;border-radius:3px}.plot{margin:23px 0 0 23px;position:relative;height:182px;display:flex;align-items:stretch}.tick{position:absolute;left:0;width:100%;border-top:1px dashed #e6ebf3}.tick span{position:absolute;right:101%;transform:translateY(-55%);font-size:11px;color:#8290a7}.pair{position:relative;flex:1;min-width:72px;display:flex;justify-content:center;align-items:end;gap:4px}.pair:hover{background:#3463ed08}.bar{width:23%;max-width:27px;border-radius:5px 5px 0 0;position:relative}.bar span{font:600 11px Arial;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);padding-bottom:4px;color:#435875}.pair label{position:absolute;top:105%;font-size:12px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:#53647f}.scroller{overflow:auto}.plotwrap{padding:4px 0 34px}.ringarea{display:flex;align-items:center;justify-content:space-around;gap:20px;min-height:236px}.ring{width:49%;max-width:184px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.hole{width:75%;height:75%;background:white;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}.groups{flex:1;max-width:180px}.groups button{display:flex;align-items:center;width:100%;padding:10px 3px;white-space:nowrap;font-size:13px}.groups b{margin-left:auto}.groups small{width:42px;text-align:right;font-size:12px}.tablebox{padding:0;overflow:hidden}.toolbar{padding:18px 22px;flex-wrap:wrap}.tools{flex-wrap:wrap;gap:9px}.tools input{width:200px}.tools>*{padding:8px 10px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:15px 20px;border-top:1px solid #edf0f6;font-size:13px}th{background:#f8fafe;color:#63748d;font-weight:500;padding-block:11px}tbody tr{cursor:pointer}tbody tr:hover{background:#f3f7ff}.name{font-weight:600;gap:10px}.avatar{display:grid;place-items:center;width:32px;height:32px;background:#eef3ff;color:#385dd4;border-radius:50%;font:600 13px Arial}.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:6px;color:#586b87;background:#f0f4f9}.link{color:var(--blue)}.positive{color:#069a7d}.empty{text-align:center;padding:36px;color:#77869f}footer{padding:20px 0 30px;font-size:12px;color:#77869f}dialog{margin:0 0 0 auto;border:0;color:inherit;width:min(550px,100%);height:100%;max-height:100%;max-width:100%;padding:26px;border-radius:16px 0 0 16px}dialog::backdrop{background:#11224755}dialog h2{margin:25px 0 12px}dialog p{overflow-wrap:anywhere}dialog .box{margin:10px 0;padding:15px;background:#f9fbfe}dialog .row{flex-wrap:wrap}.close{font-size:24px}.track{height:7px;background:#e6edf7;border-radius:6px;margin:10px 0}.track div{background:var(--blue);height:100%;border-radius:6px}
+@media(max-width:1080px){.charts{grid-template-columns:1.55fr 1fr}.box:not(.tablebox){padding:16px}.ringarea{gap:10px}.groups small{display:none}.sym{right:12px;top:13px;padding:7px}}
+@media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.groups small{display:block}.ringarea{min-height:208px}.tools{margin:0}header .muted{display:none}}
+@media(max-width:620px){header .wrap{height:auto;flex-direction:column;align-items:start;padding-top:13px}nav{height:44px;gap:20px}.intro{flex-wrap:wrap;margin:17px 0}.intro .end{margin:0}.cards,.charts{gap:10px;margin-bottom:12px}.metric small{font-size:11px}.sym{padding:4px}.sym .icon{width:16px;height:16px}.metric b{font-size:28px}.toolbar{padding:14px}.tools input{width:100%}h1{font-size:23px}.legend{gap:8px}.charts .row{flex-wrap:wrap}.groups small{width:36px}td,th{padding:11px 13px}}
+</style></head><body>
+<header><div class="wrap"><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#315fea"/><path d="M7 26L15 11H20L12 26ZM15 26L24 9H29L20 26Z" fill="white"/><circle cx="26" cy="23" r="3" fill="#83e8dd"/></svg>竞训空间</div><nav id="nav"></nav><span class="end muted"><i class="dot"></i>WPS 数据快照</span></div></header>
+<main class="wrap"><div class="row intro"><div><h1>学生训练看板</h1><div id="time" class="muted"></div></div><a class="btn end" href="https://365.kdocs.cn/l/chmdPxgCxiQ5" target="_blank" rel="noopener">打开工作簿 ↗</a></div>
+<div id="overview"></div>
+<section class="box tablebox"><div class="row toolbar"><h2 id="heading"></h2><span class="tag" id="num"></span><div class="tools end">
+<input type="search" id="search" placeholder="搜索编号、专业或技能" aria-label="搜索">
+<select id="eventFilter" aria-label="赛项"></select><select id="layer" aria-label="培养梯队"></select><select id="status" aria-label="复核状态"><option value="">全部复核状态</option><option>待复核</option><option>已复核</option><option>待补充</option></select><button id="reset" class="link">重置</button></div></div>
+<div class="scroller"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></section>
+<footer>数据来自 WPS 工作簿 · 近一月按最近 30 个自然日统计 · 双击「更新学生看板.cmd」获取最新数据</footer></main>
+<dialog id="drawer"></dialog>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+if(document.getElementById('data').textContent.trim().startsWith('__')){
+ document.body.innerHTML='<main class="wrap intro"><h1>学生训练看板</h1><p>请在 Skill 目录双击「打开学生看板.cmd」，或对 Codex 说“打开学生训练看板”。</p><a class="btn" href="https://365.kdocs.cn/l/chmdPxgCxiQ5">打开 WPS 工作簿 ↗</a></main>'
+}else{
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),[people,skills,logs]=data.tables
+if(data.live){
+ document.querySelector('header .muted').innerHTML='<i class="dot"></i>WPS 在线读取'
+ document.querySelector('footer').textContent='数据来自 WPS 工作簿 · 近一月按最近 30 个自然日统计 · 刷新页面可重新读取在线数据'
+ const button=document.createElement('button')
+ button.className='btn'
+ button.textContent='↻ 刷新数据'
+ button.onclick=()=>{button.disabled=true;button.textContent='读取中…';location.reload()}
+ document.querySelector('.intro').append(button)
+}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const identity=x=>x.trim().toLowerCase(),owned=(list,p)=>list.filter(r=>identity(r[0])===identity(p[0]))
+const fmt=x=>x===''||x==null?'—':Number(Number(x).toFixed(2))
+const avg=a=>{let v=a.filter(x=>x!==''&&Number.isFinite(+x));return v.length?v.reduce((t,x)=>t+Number(x),0)/v.length:null}
+const uniq=a=>[...new Set(a.filter(Boolean))]
+const levels=['基础层','提高层','竞赛层','待定'],colors=['#3665ee','#19b5a0','#9365ea','#b8c6dc']
+const stage=p=>p[6]||'待定',review=p=>p[10]!==''?'已复核':p[9].includes('待补充')?'待补充':p[9]||p[8]!==''?'待复核':'待补充'
+const tag=(v,c)=>'<span class="tag" style="color:'+c+';background:'+c+'16">'+esc(v)+'</span>'
+const icons=['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4','M4 20V10M10 20V4M16 20v-7M22 20V7','M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15l3 3 5-5','M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h4']
+const titles=['队员总览','技能评估','训练记录']
+let tab=0,shown=[]
+$('time').textContent='数据更新于 '+data.time+'  ·  北京时间'+(people.length&&people.every(p=>p[0].startsWith('TEST-'))?'  ·  测试数据':'')
+function options(id,label,list){$(id).innerHTML='<option value="">'+label+'</option>'+uniq(list).map(x=>'<option>'+esc(x)+'</option>').join('')}
+options('eventFilter','全部赛项',[...people.map(p=>p[4]),...skills.map(r=>r[1]),...logs.map(r=>r[3])])
+options('layer','全部梯队',[...levels,...people.map(stage)])
+function metrics(ps,ss,ls){
+let valid=ls.filter(r=>r[8].startsWith('有效')),waiting=ps.filter(p=>review(p)==='待复核').length
+let stats=[['队员总数',ps.length,'人',uniq(ps.map(p=>p[1].split('（')[0])).length+' 个专业'],['平均技能水平',fmt(avg(ss.map(r=>r[7]))),'/ 4',ss.filter(r=>r[7]!=='').length+' 项技能测评'],['有效训练记录',valid.length,'条','累计 '+valid.reduce((a,r)=>a+(+r[2]||0),0)+' 分钟'],['心理素质待复核',waiting,'人','已复核 '+ps.filter(p=>review(p)==='已复核').length+' 人']]
+let wave='<svg class="wave" viewBox="0 0 200 120" preserveAspectRatio="none">'+Array.from({length:23},(_,i)=>'<path d="M0 '+(150-i*2)+' Q60 '+(38+i*5)+' 115 '+(75-i*2)+' T220 '+(56-i*3)+'" stroke="#ffffff42" fill="none"/>').join('')+'</svg>'
+let cards=stats.map(([label,n,u,desc],i)=>{let c=['#ffffff','#315fea','#0baf92','#e68b17'][i];return '<div class="box metric">'+(i?'':wave)+'<i class="sym" style="color:'+c+';background:'+c+'19"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg></i><div class="label">'+label+'</div><div><b>'+n+'</b><span>'+u+'</span></div><small>'+desc+'</small></div>'}).join('')
+let names=uniq(ss.map(r=>r[3])),bars=names.map(name=>{
+let group=ss.filter(r=>r[3]===name)
+return '<div class="pair" title="'+esc(name)+'">'+[6,7].map((j,i)=>{let v=avg(group.map(r=>r[j]));return '<div class="bar" style="height:'+Math.min(100,Math.max(0,v*25))+'%;background:'+(i?'#3969f3':'#b9ceff')+'"><span>'+fmt(v)+'</span></div>'}).join('')+'<label>'+esc(name)+'</label></div>'}).join('')
+let ticks=[0,1,2,3,4].map(n=>'<div class="tick" style="bottom:'+n*25+'%"><span>'+n+'</span></div>').join('')
+let start=0,parts=[],groups=uniq([...levels,...ps.map(stage)]).map((v,i)=>{let n=ps.filter(p=>stage(p)===v).length,c=colors[i]||'#6783ad',pct=n*100/(ps.length||1);if(n){parts.push(c+' '+start+'% '+(start+pct)+'%');start+=pct}return '<button data-level="'+esc(v)+'"><i class="dot" style="background:'+c+'"></i>'+esc(v)+'<b>'+n+' 人</b><small>'+Math.round(pct)+'%</small></button>'}).join('')
+$('overview').innerHTML='<div class="cards">'+cards+'</div><div class="charts"><section class="box"><div class="row"><h2>技能水平对比</h2><div class="legend end"><span><i style="background:#b9ceff"></i>初始均分</span><span><i style="background:#3969f3"></i>当前均分</span></div></div><div class="scroller plotwrap"><div class="plot" style="min-width:'+names.length*92+'px">'+(names.length?ticks+bars:'暂无技能数据')+'</div></div></section><section class="box"><h2>培养梯队分布</h2><div class="ringarea"><div class="ring" style="background:'+(parts.length?'conic-gradient('+parts.join(',')+')':'#edf1fa')+'"><div class="hole"><b class="big">'+ps.length+'</b><small>队员总数</small></div></div><div class="groups">'+groups+'</div></div></section></div>'
+}
+function skillText(r){return esc(r[3])+' <b>'+fmt(r[7])+'</b>'}
+function tableRow(p,r){
+const id='<div class="name"><span class="avatar">'+esc(p[0].slice(-2))+'</span>'+esc(p[0])+'</div>'
+if(tab===1)return [id,esc(r[1]),esc(r[3]),fmt(r[6]),fmt(r[7]),fmt(r[10]),fmt(r[11]),esc(r[8]||'—')]
+if(tab===2)return [id,esc(r[1]),esc(r[3]),esc(r[4]),esc(r[2]),fmt(r[6]),fmt(r[7]),esc(r[8])]
+return [id,esc(p[1]),esc(p[2]),tag(stage(p),['#315fea','#058875','#8855dc','#66758b'][levels.indexOf(stage(p))]||'#66758b'),r.map(skillText).join('、')||'—',tag(review(p),review(p)==='已复核'?'#078f78':'#be7411'),'<span class="link">查看详情 ›</span>']
+}
+function render(){
+let q=$('search').value.trim().toLowerCase(),ev=$('eventFilter').value,l=$('layer').value,status=$('status').value
+$('nav').innerHTML=titles.map((v,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'on':'')+'">'+v+'</button>').join('')
+let ps=people.filter(p=>(!l||stage(p)===l)&&(!status||review(p)===status)&&(!ev||p[4]===ev||owned(skills,p).some(r=>r[1]===ev)||owned(logs,p).some(r=>r[3]===ev))&&[p[0],p[1],p[2],p[4],...owned(skills,p).map(r=>r[3]),...owned(logs,p).map(r=>r[5])].join(' ').toLowerCase().includes(q))
+let filter=(list,i)=>list.filter(r=>(!ev||r[i]===ev)&&ps.some(p=>identity(p[0])===identity(r[0])))
+let ss=filter(skills,1),ls=filter(logs,3).reverse()
+$('overview').hidden=tab!==0
+if(!tab)metrics(ps,ss,ls)
+shown=tab?(tab===1?ss:ls).map(r=>[ps.find(p=>identity(p[0])===identity(r[0])),r]):ps.map(p=>[p,owned(ss,p)])
+$('heading').textContent=tab?titles[tab]:'队员名册'
+$('num').textContent=shown.length+(tab?' 条':' 人')
+$('head').innerHTML='<tr>'+['队员编号 专业 年级 培养梯队 技能及当前水平 心理素质复核 操作','队员编号 赛项 技能 初始水平 当前水平 总训练次数 近一月训练次数 最近训练','队员编号 开始时间 赛项 技能 时长（分钟） 自评 教练分 计入状态'][tab].split(' ').map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+$('rows').innerHTML=shown.map(([p,r],i)=>'<tr tabindex="0" data-row="'+i+'">'+tableRow(p,r).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="8" class="empty">暂无匹配记录</td></tr>'
+}
+function detail(i){
+let p=shown[i][0],ss=owned(skills,p),ls=owned(logs,p).reverse(),d=$('drawer')
+d.innerHTML='<div class="row"><h1>'+esc(p[0])+'</h1><button class="end close" aria-label="关闭">×</button></div><p>'+[p[1],p[2],stage(p)].map(esc).join(' · ')+'</p><p>入训日期　'+esc(p[3])+'<br>意向赛项　'+esc(p[4])+'<br>训练时段　'+esc(p[5]||'待确认')+'</p><h2>技能成长</h2>'+ss.map(r=>'<div class="box"><div class="row"><b>'+esc(r[3])+'</b><b class="end">'+fmt(r[6])+' → '+fmt(r[7])+' / 4</b></div><div class="track"><div style="width:'+Math.min(100,Math.max(0,+r[7]*25))+'%"></div></div><small>'+esc(r[1])+' · '+esc(r[9])+'</small><p>总训练 '+fmt(r[10])+' 次　近一月 '+fmt(r[11])+' 次</p>教练摸底 '+fmt(r[4])+'　'+esc(r[5])+'</div>').join('')+'<h2>情境应对评估 · '+review(p)+'</h2><p>学生自评 '+fmt(p[7])+'　AI 建议 '+fmt(p[8])+'　教练复核 '+fmt(p[10])+' / 5</p><h2>训练记录</h2>'+(ls.map(r=>'<div class="box"><small>'+esc(r[1])+' · '+esc(r[2])+' 分钟 · '+esc(r[8])+'</small><p>'+esc(r[5])+'</p>'+esc(r[4])+'　自评 '+fmt(r[6])+'　教练分 '+fmt(r[7])+'</div>').join('')||'<small>暂无训练记录</small>')
+d.querySelector('button').onclick=()=>d.close();d.showModal();d.scrollTop=0
+}
+$('nav').onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;render()}}
+$('overview').onclick=e=>{let b=e.target.closest('[data-level]');if(b){$('layer').value=$('layer').value===b.dataset.level?'':b.dataset.level;render()}}
+$('rows').onclick=e=>{let r=e.target.closest('[data-row]');if(r)detail(+r.dataset.row)}
+$('rows').onkeydown=e=>{if(e.key==='Enter')e.target.click()}
+document.querySelectorAll('input,select').forEach(el=>el.oninput=render)
+$('reset').onclick=()=>{document.querySelectorAll('input,select').forEach(el=>el.value='');render()}
+render()
+}
+</script></body></html>
