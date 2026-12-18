@@ -82,6 +82,12 @@
       "question_id": "tr12",
       "question": "遇到的问题和下次改进计划",
       "type": "input"
+    },
+    {
+      "question_id": "tr13",
+      "question": "训练成果图片（选填）",
+      "type": "image",
+      "required": false
     }
   ]
 }

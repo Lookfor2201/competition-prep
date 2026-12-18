@@ -13,9 +13,9 @@ import unicodedata
 ROOT = Path(__file__).resolve().parents[1]
 DOC = (ROOT / "references/student-workbook.md").read_text(encoding="utf-8")
 BOOK = re.search(r'https://365\.kdocs\.cn/l/\w+', DOC)[0]
-FORM = "20261216101606116864814"
+FORM = "INTAKE_FORM_ID"
 TITLE = "竞赛队员入训登记问卷"
-FOLDER = dict(drive_id="261047387", parent_id="bPKbbrh8N1M2GeuXod7ErxsdkmJHyw7z1")
+FOLDER = dict(drive_id="DRIVE_ID", parent_id="FOLDER_ID")
 ROSTER = "队员编号 专业 年级 入训日期 意向赛项 擅长技能 可训练时段 心理素质 培养梯队 教练备注".split()
 SKILLS = "队员编号 意向赛项 技能类型 技能名称 学生自评（0–4） 任务经历与本人贡献 自评佐证编号 摸底记录编号 测试日期 测试任务与验收条件 教练评分（0–4） 测评证据编号 安全检查 评阅教练 核验状态".split()
 
@@ -44,7 +44,7 @@ def sheets(url):
     return api("sheet get-sheets-info", url=url)["detail"]["sheetsInfo"]
 
 
-def rows(url, sheet, limit=None):
+def rows(url, sheet, limit=None, cells_out=None):
     end = sheet["rowTo"] + 1
     width = sheet["colTo"] + 1
     if width > 200:
@@ -56,6 +56,8 @@ def rows(url, sheet, limit=None):
                     range=dict(rowFrom=start, rowTo=stop-1, colFrom=0, colTo=width-1))
         result.extend([[""]*width for _ in range(start, stop)])
         for c in cells["detail"]["rangeData"]:
+            if cells_out is not None:
+                cells_out[c["rowFrom"],c["colFrom"]] = c
             result[c["rowFrom"]][c["colFrom"]] = str(c.get("cellText", "")).strip()
     return result
 
@@ -76,7 +78,7 @@ def columns(header, questions):
 
 def source(url):
     form = api("form get-form-info", form_id=FORM)
-    if form["sid"] != "Ey5oc5al" or form["title"] != TITLE:
+    if form["sid"] != "INTAKE_SID" or form["title"] != TITLE:
         raise RuntimeError("问卷身份不匹配")
     questions = [q["question"] for q in form["questions"]]
     if (len(questions) not in (23,24) or "限时" not in questions[22]
@@ -210,7 +212,7 @@ def sync(answers, roster, skills, mapping, write):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true")
-    parser.add_argument("--source", default="https://www.kdocs.cn/l/cnGD12IHxxsf")
+    parser.add_argument("--source", default="https://www.kdocs.cn/l/INTAKE_SHEET")
     parser.add_argument("--check-target", action="store_true")
     parser.add_argument("--verify-sample", action="store_true",
                         help="仅同步已核实的虚构联调样例，拒绝缺项或重复答卷")

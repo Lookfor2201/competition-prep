@@ -1,0 +1,4 @@
+interface:
+  display_name: "竞赛选手管理与训练助手"
+  short_description: "管理选手档案、选拔与训练进度，查看训练看板，核对竞赛规则并安排教练排班"
+  default_prompt: "请使用 $competition-team-manager 展示选手管理和辅助功能目录。"

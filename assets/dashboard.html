@@ -7,9 +7,31 @@
 @media(max-width:1080px){.charts{grid-template-columns:1.55fr 1fr}.box:not(.tablebox){padding:16px}.ringarea{gap:10px}.groups small{display:none}.sym{right:12px;top:13px;padding:7px}}
 @media(max-width:850px){.cards{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}.groups small{display:block}.ringarea{min-height:208px}.tools{margin:0}header .muted{display:none}}
 @media(max-width:620px){header .wrap{height:auto;flex-direction:column;align-items:start;padding-top:13px}nav{height:44px;gap:20px}.intro{flex-wrap:wrap;margin:17px 0}.intro .end{margin:0}.cards,.charts{gap:10px;margin-bottom:12px}.metric small{font-size:11px}.sym{padding:4px}.sym .icon{width:16px;height:16px}.metric b{font-size:28px}.toolbar{padding:14px}.tools input{width:100%}h1{font-size:23px}.legend{gap:8px}.charts .row{flex-wrap:wrap}.groups small{width:36px}td,th{padding:11px 13px}}
+main>.tools{margin:0 0 18px}main>.tools>*{max-width:100%}
+.activity{grid-template-columns:minmax(0,2.25fr) minmax(280px,1fr)}
+.subline,.key{font-size:12px;color:#657693;margin:7px 0 12px}
+.heat{overflow:auto;max-height:350px;padding-bottom:5px}
+.days{display:grid;align-items:center;grid-template-columns:115px repeat(30,minmax(14px,1fr)) 38px;min-width:670px;gap:3px;text-align:center;font-size:11px;color:#62718c;min-height:29px;font-variant-numeric:tabular-nums}
+.days>:first-child{position:sticky;left:0;background:white;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 0;font-size:12px;color:#243a5a;z-index:1}
+.days:first-child{position:sticky;top:0;z-index:2;background:white}
+.days strong{font-size:13px;color:#233c61}
+.tile{display:block;background:#edf1f6;width:100%;aspect-ratio:1;max-height:24px;border-radius:4px;padding:0}
+[data-tone="1"]{background:#a5e7cd}[data-tone="2"]{background:#50caa2}[data-tone="3"]{background:#119879}[data-tone="4"]{background:#05614f}
+button.tile:hover,button.tile:focus-visible{outline:2px solid #284eb7}
+.key{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:12px 0 0}.key i{width:13px}
+.switch{display:flex;background:#eff3fa;border-radius:8px;padding:3px;margin-left:auto}.switch button{font-size:12px;padding:4px 10px;color:#597094}.switch .active{background:#fff;color:#2553d8;border-radius:6px;box-shadow:0 1px 4px #132b5e18}
+.ranks,.events{max-height:310px;overflow:auto}.rank,.eventbar{display:flex;align-items:center;width:100%;gap:11px;text-align:left;padding:10px 4px;border-bottom:1px solid #eef2f8;font-size:13px}
+.rank:hover,.eventbar:hover,.eventbar.active,.groups button:hover{background:#f3f7ff}
+.rank i{background:#eef3fc;color:#567099;border-radius:8px;min-width:26px;text-align:center;line-height:26px;font-style:normal;font-weight:bold}
+.rank i[data-n="1"]{background:#fff0c9;color:#996000}.rank i[data-n="2"]{background:#e4ebf5;color:#415982}.rank i[data-n="3"]{background:#ffe4d5;color:#99431b}
+.rank span,.eventbar span{flex:1;overflow-wrap:anywhere}.rank b,.eventbar b{color:#315fea;white-space:nowrap}
+.eventbar em{display:block;height:7px;background:#edf2fa;margin-top:7px;border-radius:5px}.eventbar i{display:block;height:100%;border-radius:5px;background:#547ff1}
+#overview .split{grid-template-columns:1fr 1fr}.trend{margin-bottom:20px}
+@media(max-width:1050px){.activity,#overview .split{grid-template-columns:1fr}.days{min-width:670px}}
+@media(max-width:620px){.days{grid-template-columns:90px repeat(30,15px) 34px}.key span{width:100%}.tools select{flex:1;min-width:105px;width:110px}}
 </style></head><body>
 <header><div class="wrap"><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#315fea"/><path d="M7 26L15 11H20L12 26ZM15 26L24 9H29L20 26Z" fill="white"/><circle cx="26" cy="23" r="3" fill="#83e8dd"/></svg>竞训空间</div><nav id="nav"></nav><span class="end muted"><i class="dot"></i>WPS 数据快照</span></div></header>
-<main class="wrap"><div class="row intro"><div><h1>学生训练看板</h1><div id="time" class="muted"></div></div><a class="btn end" href="https://365.kdocs.cn/l/chmdPxgCxiQ5" target="_blank" rel="noopener">打开工作簿 ↗</a></div>
+<main class="wrap"><div class="row intro"><div><h1>学生训练看板</h1><div id="time" class="muted"></div></div><a class="btn end" href="https://365.kdocs.cn/l/TEAM_BOOK" target="_blank" rel="noopener">打开工作簿 ↗</a></div>
 <div id="overview"></div>
 <section class="box tablebox"><div class="row toolbar"><h2 id="heading"></h2><span class="tag" id="num"></span><div class="tools end">
 <input type="search" id="search" placeholder="搜索编号、专业或技能" aria-label="搜索">
@@ -20,16 +42,44 @@
 <script type="application/json" id="data">__DATA__</script>
 <script>
 if(document.getElementById('data').textContent.trim().startsWith('__')){
- document.body.innerHTML='<main class="wrap intro"><h1>学生训练看板</h1><p>请在 Skill 目录双击「打开学生看板.cmd」，或对 Codex 说“打开学生训练看板”。</p><a class="btn" href="https://365.kdocs.cn/l/chmdPxgCxiQ5">打开 WPS 工作簿 ↗</a></main>'
+ document.body.innerHTML='<main class="wrap intro"><h1>学生训练看板</h1><p>请在 Skill 目录双击「打开学生看板.cmd」，或对 Codex 说“打开学生训练看板”。</p><a class="btn" href="https://365.kdocs.cn/l/TEAM_BOOK">打开 WPS 工作簿 ↗</a></main>'
 }else{
-const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent),[people,skills,logs]=data.tables
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent)
+let [people,skills,logs]=data.tables
 if(data.live){
  document.querySelector('header .muted').innerHTML='<i class="dot"></i>WPS 在线读取'
- document.querySelector('footer').textContent='数据来自 WPS 工作簿 · 近一月按最近 30 个自然日统计 · 刷新页面可重新读取在线数据'
  const button=document.createElement('button')
  button.className='btn'
  button.textContent='↻ 刷新数据'
- button.onclick=()=>{button.disabled=true;button.textContent='读取中…';location.reload()}
+ button.title='同步入队和训练问卷，更新 WPS 档案、技能水平和训练次数'
+ const notice=document.createElement('div')
+ notice.setAttribute('role','status')
+ notice.style.cssText='margin:0 0 16px;padding:10px 14px;background:#e9f1ff;color:#24488c;border-radius:9px'
+ notice.hidden=true
+ document.querySelector('.intro').after(notice)
+ document.querySelector('footer').textContent='点击刷新数据会同步问卷并写入 WPS · 浏览器重新加载仅查看档案 · 近一月按 30 个自然日统计'
+ button.onclick=async()=>{
+  button.disabled=true
+  button.textContent='同步中…'
+  notice.hidden=false
+  notice.textContent='正在同步入队及训练问卷，更新技能统计并回读 WPS，请稍候…'
+  try{
+   const res=await fetch('./sync',{method:'POST',headers:{'X-Dashboard-Sync':'1'}})
+   if(res.status===409){notice.textContent='另一个窗口正在同步，请稍后重新加载页面。';return}
+   if(!res.ok)throw Error()
+   const {message,snapshot}=await res.json()
+   notice.textContent=message
+   if(!snapshot)return
+   Object.assign(data,snapshot)
+   ;[people,skills,logs]=data.tables
+   dates=makeDates()
+   updateFilters()
+   $('drawer').close()
+   $('reset').click()
+  }catch{
+   notice.textContent='未能确认同步结果，当前页面未更新。请检查本机看板服务及网络后重新加载。'
+  }finally{button.disabled=false;button.textContent='↻ 刷新数据'}
+ }
  document.querySelector('.intro').append(button)
 }
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -43,10 +93,13 @@ const tag=(v,c)=>'<span class="tag" style="color:'+c+';background:'+c+'16">'+esc
 const icons=['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M17 4a4 4 0 0 1 0 7M22 21v-2a4 4 0 0 0-3-4','M4 20V10M10 20V4M16 20v-7M22 20V7','M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15l3 3 5-5','M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h4']
 const titles=['队员总览','技能评估','训练记录']
 let tab=0,shown=[]
-$('time').textContent='数据更新于 '+data.time+'  ·  北京时间'+(people.length&&people.every(p=>p[0].startsWith('TEST-'))?'  ·  测试数据':'')
 function options(id,label,list){$(id).innerHTML='<option value="">'+label+'</option>'+uniq(list).map(x=>'<option>'+esc(x)+'</option>').join('')}
+function updateFilters(){
+$('time').textContent='数据更新于 '+data.time+'  ·  北京时间'+(people.length&&people.every(p=>p[0].startsWith('TEST-'))?'  ·  测试数据':'')
 options('eventFilter','全部赛项',[...people.map(p=>p[4]),...skills.map(r=>r[1]),...logs.map(r=>r[3])])
 options('layer','全部梯队',[...levels,...people.map(stage)])
+}
+updateFilters()
 function metrics(ps,ss,ls){
 let valid=ls.filter(r=>r[8].startsWith('有效')),waiting=ps.filter(p=>review(p)==='待复核').length
 let stats=[['队员总数',ps.length,'人',uniq(ps.map(p=>p[1].split('（')[0])).length+' 个专业'],['平均技能水平',fmt(avg(ss.map(r=>r[7]))),'/ 4',ss.filter(r=>r[7]!=='').length+' 项技能测评'],['有效训练记录',valid.length,'条','累计 '+valid.reduce((a,r)=>a+(+r[2]||0),0)+' 分钟'],['心理素质待复核',waiting,'人','已复核 '+ps.filter(p=>review(p)==='已复核').length+' 人']]
@@ -60,37 +113,113 @@ let start=0,parts=[],groups=uniq([...levels,...ps.map(stage)]).map((v,i)=>{let n
 $('overview').innerHTML='<div class="cards">'+cards+'</div><div class="charts"><section class="box"><div class="row"><h2>技能水平对比</h2><div class="legend end"><span><i style="background:#b9ceff"></i>初始均分</span><span><i style="background:#3969f3"></i>当前均分</span></div></div><div class="scroller plotwrap"><div class="plot" style="min-width:'+names.length*92+'px">'+(names.length?ticks+bars:'暂无技能数据')+'</div></div></section><section class="box"><h2>培养梯队分布</h2><div class="ringarea"><div class="ring" style="background:'+(parts.length?'conic-gradient('+parts.join(',')+')':'#edf1fa')+'"><div class="hole"><b class="big">'+ps.length+'</b><small>队员总数</small></div></div><div class="groups">'+groups+'</div></div></section></div>'
 }
 function skillText(r){return esc(r[3])+' <b>'+fmt(r[7])+'</b>'}
+function photo(r){
+ if(!data.live||!/^TR-[a-f0-9]{20}$/.test(r[9]||''))return '—'
+ return '<a class="proof" href="https://www.kdocs.cn/l/TRAINING_SHEET" target="_blank" rel="noopener noreferrer" title="在 WPS 答卷汇总表查看原图"><img loading="lazy" decoding="async" width="88" height="58" style="object-fit:contain;background:#f0f4fa;border-radius:7px;vertical-align:middle" alt="训练成果" src="./thumb/'+r[9]+'"></a>'
+}
+document.addEventListener('error',e=>{
+ if(e.target.matches?.('.proof img'))e.target.parentElement.textContent='在 WPS 查看'
+},true)
 function tableRow(p,r){
-const id='<div class="name"><span class="avatar">'+esc(p[0].slice(-2))+'</span>'+esc(p[0])+'</div>'
+const id='<div class="name"><span class="avatar">'+esc(p[0].slice(-2))+'</span>'+person(p)+'</div>'
 if(tab===1)return [id,esc(r[1]),esc(r[3]),fmt(r[6]),fmt(r[7]),fmt(r[10]),fmt(r[11]),esc(r[8]||'—')]
-if(tab===2)return [id,esc(r[1]),esc(r[3]),esc(r[4]),esc(r[2]),fmt(r[6]),fmt(r[7]),esc(r[8])]
+if(tab===2)return [id,esc(r[1]),esc(r[3]),esc(r[4]),esc(r[2]),fmt(r[6]),fmt(r[7]),esc(r[8]),photo(r)]
 return [id,esc(p[1]),esc(p[2]),tag(stage(p),['#315fea','#058875','#8855dc','#66758b'][levels.indexOf(stage(p))]||'#66758b'),r.map(skillText).join('、')||'—',tag(review(p),review(p)==='已复核'?'#078f78':'#be7411'),'<span class="link">查看详情 ›</span>']
 }
 function render(){
 let q=$('search').value.trim().toLowerCase(),ev=$('eventFilter').value,l=$('layer').value,status=$('status').value
 $('nav').innerHTML=titles.map((v,i)=>'<button data-tab="'+i+'" class="'+(i===tab?'on':'')+'">'+v+'</button>').join('')
-let ps=people.filter(p=>(!l||stage(p)===l)&&(!status||review(p)===status)&&(!ev||p[4]===ev||owned(skills,p).some(r=>r[1]===ev)||owned(logs,p).some(r=>r[3]===ev))&&[p[0],p[1],p[2],p[4],...owned(skills,p).map(r=>r[3]),...owned(logs,p).map(r=>r[5])].join(' ').toLowerCase().includes(q))
+let ps=people.filter(p=>(!l||stage(p)===l)&&(!status||review(p)===status)&&(!ev||p[4]===ev||owned(skills,p).some(r=>r[1]===ev)||owned(logs,p).some(r=>r[3]===ev))&&[p[11],p[0],p[1],p[2],p[4],...owned(skills,p).map(r=>r[3]),...owned(logs,p).map(r=>r[5])].join(' ').toLowerCase().includes(q))
 let filter=(list,i)=>list.filter(r=>(!ev||r[i]===ev)&&ps.some(p=>identity(p[0])===identity(r[0])))
 let ss=filter(skills,1),ls=filter(logs,3).reverse()
 $('overview').hidden=tab!==0
-if(!tab)metrics(ps,ss,ls)
+if(!tab){metrics(ps,ss,ls);activityView(ps,ls)}
 shown=tab?(tab===1?ss:ls).map(r=>[ps.find(p=>identity(p[0])===identity(r[0])),r]):ps.map(p=>[p,owned(ss,p)])
 $('heading').textContent=tab?titles[tab]:'队员名册'
 $('num').textContent=shown.length+(tab?' 条':' 人')
-$('head').innerHTML='<tr>'+['队员编号 专业 年级 培养梯队 技能及当前水平 心理素质复核 操作','队员编号 赛项 技能 初始水平 当前水平 总训练次数 近一月训练次数 最近训练','队员编号 开始时间 赛项 技能 时长（分钟） 自评 教练分 计入状态'][tab].split(' ').map(x=>'<th>'+x+'</th>').join('')+'</tr>'
+$('head').innerHTML='<tr>'+['姓名／编号 专业 年级 培养梯队 技能及当前水平 心理素质复核 操作','姓名／编号 赛项 技能 初始水平 当前水平 总训练次数 近一月训练次数 最近训练','姓名／编号 开始时间 赛项 技能 时长（分钟） 自评 教练分 计入状态 训练图片'][tab].split(' ').map(x=>'<th>'+x+'</th>').join('')+'</tr>'
 $('rows').innerHTML=shown.map(([p,r],i)=>'<tr tabindex="0" data-row="'+i+'">'+tableRow(p,r).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="8" class="empty">暂无匹配记录</td></tr>'
 }
 function detail(i){
 let p=shown[i][0],ss=owned(skills,p),ls=owned(logs,p).reverse(),d=$('drawer')
-d.innerHTML='<div class="row"><h1>'+esc(p[0])+'</h1><button class="end close" aria-label="关闭">×</button></div><p>'+[p[1],p[2],stage(p)].map(esc).join(' · ')+'</p><p>入训日期　'+esc(p[3])+'<br>意向赛项　'+esc(p[4])+'<br>训练时段　'+esc(p[5]||'待确认')+'</p><h2>技能成长</h2>'+ss.map(r=>'<div class="box"><div class="row"><b>'+esc(r[3])+'</b><b class="end">'+fmt(r[6])+' → '+fmt(r[7])+' / 4</b></div><div class="track"><div style="width:'+Math.min(100,Math.max(0,+r[7]*25))+'%"></div></div><small>'+esc(r[1])+' · '+esc(r[9])+'</small><p>总训练 '+fmt(r[10])+' 次　近一月 '+fmt(r[11])+' 次</p>教练摸底 '+fmt(r[4])+'　'+esc(r[5])+'</div>').join('')+'<h2>情境应对评估 · '+review(p)+'</h2><p>学生自评 '+fmt(p[7])+'　AI 建议 '+fmt(p[8])+'　教练复核 '+fmt(p[10])+' / 5</p><h2>训练记录</h2>'+(ls.map(r=>'<div class="box"><small>'+esc(r[1])+' · '+esc(r[2])+' 分钟 · '+esc(r[8])+'</small><p>'+esc(r[5])+'</p>'+esc(r[4])+'　自评 '+fmt(r[6])+'　教练分 '+fmt(r[7])+'</div>').join('')||'<small>暂无训练记录</small>')
+d.innerHTML='<div class="row"><h1>'+person(p)+'</h1><button class="end close" aria-label="关闭">×</button></div><p>'+[p[1],p[2],stage(p)].map(esc).join(' · ')+'</p><p>入训日期　'+esc(p[3])+'<br>意向赛项　'+esc(p[4])+'<br>训练时段　'+esc(p[5]||'待确认')+'</p><h2>技能成长</h2>'+ss.map(r=>'<div class="box"><div class="row"><b>'+esc(r[3])+'</b><b class="end">'+fmt(r[6])+' → '+fmt(r[7])+' / 4</b></div><div class="track"><div style="width:'+Math.min(100,Math.max(0,+r[7]*25))+'%"></div></div><small>'+esc(r[1])+' · '+esc(r[9])+'</small><p>总训练 '+fmt(r[10])+' 次　近一月 '+fmt(r[11])+' 次</p>教练摸底 '+fmt(r[4])+'　'+esc(r[5])+'</div>').join('')+'<h2>情境应对评估 · '+review(p)+'</h2><p>学生自评 '+fmt(p[7])+'　AI 建议 '+fmt(p[8])+'　教练复核 '+fmt(p[10])+' / 5</p><h2>训练记录</h2>'+(ls.map(r=>'<div class="box"><small>'+esc(r[1])+' · '+esc(r[2])+' 分钟 · '+esc(r[8])+'</small><p>'+esc(r[5])+'</p>'+(r[9]?photo(r)+' ':'')+esc(r[4])+'　自评 '+fmt(r[6])+'　教练分 '+fmt(r[7])+'</div>').join('')||'<small>暂无训练记录</small>')
 d.querySelector('button').onclick=()=>d.close();d.showModal();d.scrollTop=0
 }
 $('nav').onclick=e=>{if(e.target.dataset.tab!=null){tab=+e.target.dataset.tab;render()}}
 $('overview').onclick=e=>{let b=e.target.closest('[data-level]');if(b){$('layer').value=$('layer').value===b.dataset.level?'':b.dataset.level;render()}}
-$('rows').onclick=e=>{let r=e.target.closest('[data-row]');if(r)detail(+r.dataset.row)}
-$('rows').onkeydown=e=>{if(e.key==='Enter')e.target.click()}
+$('rows').onclick=e=>{if(e.target.closest('.proof'))return;let r=e.target.closest('[data-row]');if(r)detail(+r.dataset.row)}
+$('rows').onkeydown=e=>{if(e.key==='Enter'&&!e.target.closest('.proof'))e.target.click()}
 document.querySelectorAll('input,select').forEach(el=>el.oninput=render)
 $('reset').onclick=()=>{document.querySelectorAll('input,select').forEach(el=>el.value='');render()}
+const display=p=>p[11]||p[0]
+const person=p=>esc(display(p))+(p[11]?' · '+esc(p[0]):'')
+const eventsFor=p=>uniq([p[4],...owned(skills,p).map(r=>r[1]),...owned(logs,p).map(r=>r[3])])
+const makeDates=()=>Array.from({length:30},(_,i)=>new Date(Date.parse(data.time.slice(0,10)+'T00:00:00Z')+(i-29)*86400000).toISOString().slice(0,10))
+let dates=makeDates()
+const short=d=>d.slice(5).replace('-','/')
+let rankBy='count',activity=[]
+$('overview').before(document.querySelector('.tools'))
+$('search').placeholder='搜索姓名、编号或技能'
+function activityView(ps,ls){
+ const sessions=new Map(ps.map(p=>[identity(p[0]),new Map()]))
+ for(const r of ls){
+  if(!r[8].startsWith('有效'))continue
+  const a=r[1].match(/\d+/g)||[]
+  if(![3,5,6].includes(a.length))continue
+  const [y,m,d,h=0,n=0,s=0]=a.map(Number)
+  const day=[y,m,d].map(v=>String(v).padStart(2,'0')).join('-')
+  if(!dates.includes(day))continue
+  const map=sessions.get(identity(r[0])),key=day+' '+[h,n,s].join(':')
+  if(!map.has(key))map.set(key,{day,rows:[]})
+  map.get(key).rows.push(r)
+ }
+ activity=ps.map((p,i)=>{
+  const list=[...sessions.get(identity(p[0])).values()]
+  const daily=dates.map(d=>list.filter(x=>x.day===d))
+  return {p,i,daily,count:list.length,days:daily.filter(a=>a.length).length}
+ })
+ const ranked=activity.filter(a=>a.count).sort((a,b)=>b[rankBy]-a[rankBy])
+ let place=0
+ const ranks=ranked.map((a,i)=>{
+  if(!i||a[rankBy]!==ranked[i-1][rankBy])place=i+1
+  return '<button class="rank" data-person="'+a.i+'" title="'+person(a.p)+'"><i data-n="'+place+'">'+place+'</i><span>'+esc(display(a.p))+'</span><small>'+a[rankBy==='days'?'count':'days']+(rankBy==='days'?' 次':' 天')+'</small><b>'+a[rankBy]+(rankBy==='days'?' 天':' 次')+'</b></button>'
+ }).join('')
+ const grid=activity.map(({p,i,daily,count})=>{
+  const cells=daily.map((a,j)=>{
+   const label=person(p)+' · '+dates[j]+' · '+a.length+' 次'
+   return a.length?'<button class="tile" title="'+label+'" aria-label="'+label+'" data-tone="'+Math.min(4,a.length)+'" data-day="'+j+'" data-person="'+i+'"></button>':'<span class="tile" title="'+label+'"></span>'
+  }).join('')
+  return '<div class="days"><button data-person="'+i+'" title="'+person(p)+'">'+esc(display(p))+'</button>'+cells+'<strong>'+count+'</strong></div>'
+ }).join('')
+ const axis=dates.map((d,j)=>'<span title="'+d+'">'+(j===0||j===29||d.endsWith('01')||j%5===0?d.slice(-2):'')+'</span>').join('')
+ const heat='<section class="box"><div class="row"><h2>近 30 天训练热力图</h2><small class="end">'+short(dates[0])+' — '+short(dates[29])+'</small></div>'+
+ '<div class="subline">'+ranked.length+' 人参与 · '+activity.reduce((n,a)=>n+a.count,0)+' 次训练 · 点击色块查看当天项目</div>'+
+ '<div class="heat"><div class="days"><span>姓名 / 编号</span>'+axis+'<span>次数</span></div>'+(grid||'暂无匹配队员')+'</div>'+
+ '<div class="key"><span>同一队员同一开始时间只计一次</span><span class="end"></span>'+['0','1','2','3','4+'].map((x,i)=>'<i class="tile" data-tone="'+i+'"></i>'+x).join('')+' 次</div></section>'
+ const ranking='<section class="box"><div class="row"><h2>训练排行榜</h2><div class="switch">'+['count','days'].map((k,i)=>'<button class="'+(rankBy===k?'active':'')+'" data-sort="'+k+'">'+(i?'天数':'次数')+'</button>').join('')+'</div></div><div class="subline">近 30 天 · 同分并列 · 仅列有训练的队员</div><div class="ranks">'+(ranks||'本期暂无有效训练')+'</div></section>'
+ const overview=$('overview'),charts=overview.querySelector('.charts')
+ charts.insertAdjacentHTML('beforebegin','<div class="charts activity">'+heat+ranking+'</div>')
+ const events=new Map()
+ for(const p of ps)for(const v of eventsFor(p))events.set(v,(events.get(v)||0)+1)
+ const bars=[...events].sort((a,b)=>b[1]-a[1]).map(([v,n])=>'<button data-event="'+esc(v)+'" class="eventbar '+(v===$('eventFilter').value?'active':'')+'"><span>'+esc(v)+'<em><i style="width:'+100*n/ps.length+'%"></i></em></span><b>'+n+' 人</b></button>').join('')
+ const trend=charts.firstElementChild
+ charts.after(trend)
+ trend.classList.add('trend','chartsSingle')
+ charts.classList.add('split')
+ charts.insertAdjacentHTML('afterbegin','<section class="box"><h2>赛项分布</h2><div class="subline">按意向、技能及训练关联统计，每人可计入多个赛项 · 点击筛选</div><div class="events">'+(bars||'暂无赛项')+'</div></section>')
+}
+$('overview').addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const {sort,event,person:i,day}=b.dataset
+ if(sort){rankBy=sort;render()}
+ if(event){const f=$('eventFilter');f.value=f.value===event?'':event;render()}
+ if(i==null)return
+ if(day==null)return detail(+i)
+ const a=activity[i],d=$('drawer')
+ d.innerHTML='<div class="row"><h2>'+person(a.p)+'</h2><button class="end close" aria-label="关闭">×</button></div><p>'+dates[day]+' · '+a.daily[day].length+' 次有效训练</p>'+a.daily[day].map(x=>'<div class="box"><b>'+esc(x.rows[0][1])+'</b>'+x.rows.map(r=>'<p>'+[r[3],r[4],r[5],r[2]+' 分钟'].map(esc).join(' · ')+(r[9]?' '+photo(r):'')+'</p>').join('')+'</div>').join('')
+ d.querySelector('button').onclick=()=>d.close();d.showModal();d.scrollTop=0
+})
 render()
 }
 </script></body></html>

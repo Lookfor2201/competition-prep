@@ -15,9 +15,10 @@ from response_review import HEAD as ROSTER_HEAD
 COUNT_COLUMNS = ["总训练次数","近一月训练次数"]
 
 TZ = dt.timezone(dt.timedelta(hours=8))
-SRC = "https://www.kdocs.cn/l/ctivRyOtKY6D"
+SRC = "https://www.kdocs.cn/l/TRAINING_SHEET"
 FORM = json.loads((s.ROOT/"assets/training-form.json").read_text(encoding="utf-8"))
-QUESTIONS = [q["question"] for q in FORM["questions"]]
+QUESTIONS = [q["question"] for q in FORM["questions"][:12]]  # Keep IDs independent of pictures and expiring URLs.
+PHOTO = FORM["questions"][12]["question"]
 LOG = ["记录编号","提交时间","队员编号","训练开始时间","时长（分钟）","赛项","技能名称",
        "实操项目与目标","训练工单编号","本人步骤与分工","完成自评（0–4）","验收结果与依据",
        "证据编号","问题与改进计划","教练复核分（0–4）","复核教练","教练处理（可填作废）","计入状态"]
@@ -36,25 +37,31 @@ def key(uid,event,name):
     return tuple(re.sub(r"\s+","",x).casefold() for x in (uid,event,name))
 
 
-def read_source():
+def read_source(photos=None):
     if not SRC:
         raise RuntimeError("训练汇总表尚未关联")
     matches = []
     for tab in s.sheets(SRC):
         if tab["isEmpty"] or tab["colTo"] < 11:
             continue
-        data = s.rows(SRC,tab)
+        cells = {}
+        data = s.rows(SRC,tab,cells_out=cells)
         for n,h in enumerate(data[:5]):
             if "提交时间" in h and all(h.count(q)==1 for q in QUESTIONS):
-                matches.append((data[n+1:],h.index("提交时间"),[h.index(q) for q in QUESTIONS]))
+                image_col = next((i for i,x in enumerate(h) if x.strip().startswith("训练成果图片")), None)
+                matches.append((data[n+1:],h.index("提交时间"),[h.index(q) for q in QUESTIONS],cells,image_col,n+1))
     if len(matches)!=1:
         raise RuntimeError("训练答卷表头无法唯一匹配")
-    rows,timecol,cols=matches[0]
-    for r in rows:
+    rows,timecol,cols,cells,image_col,start=matches[0]
+    for number,r in enumerate(rows,start):
         if not any(r):
             continue
         a=[r[i] for i in cols]
         rid="TR-"+hashlib.sha256(json.dumps([r[timecol],a],ensure_ascii=False).encode()).hexdigest()[:20]
+        if photos is not None and image_col is not None:
+            cell=cells.get((number,image_col),{})
+            if r[image_col] or cell.get("isCellPic") or cell.get("picData") or cell.get("hyperlink"):
+                photos[rid]=cell
         match=re.match(r"^([0-4])(?:\s|$)",a[8])
         if match:
             a[8]=match[1]
@@ -201,6 +208,7 @@ def main():
     st,skills=ensure("技能评估",s.SKILLS+EXTRA,15,mode=="init")
     if mode in ("init","daily"):
         st,skills=ensure("技能评估",s.SKILLS+EXTRA+COUNT_COLUMNS,20,True)
+    photos={}
     added=0
     error=None
     if not SRC and mode!="init":
@@ -208,7 +216,7 @@ def main():
     if mode!="init" and SRC:
         seen={r[0] for r in logs[1:]}
         try:
-            for r in read_source():
+            for r in read_source(photos):
                 if r[0] in seen:
                     continue
                 if mode!="preview":
@@ -220,6 +228,12 @@ def main():
             error=exc
         if mode!="preview":
             lt,logs=ensure("训练记录",LOG,0,False)
+    if photos and mode!="preview" and not error:
+        lt,logs=ensure("训练记录",LOG+["训练图片"],18,True)
+        changes=[(i,18,"有图") for i,r in enumerate(logs[1:],1) if r[0] in photos and not r[18]]
+        if changes:
+            update(lt,logs,changes)
+            lt,logs=table("训练记录")
     now=dt.datetime.now(TZ)
     statuses,values=calculate(skills,logs,now)
     pending=[i+1 for i,v in statuses.items() if v.startswith("待核")]
@@ -240,6 +254,6 @@ def main():
 if __name__=="__main__":
     if os.name=="nt":
         import msvcrt
-        lock=open(Path(tempfile.gettempdir())/"wps-training-20261216115325825249637.lock","a+b")
+        lock=open(Path(tempfile.gettempdir())/"wps-training-TRAINING_FORM_ID.lock","a+b")
         msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     main()

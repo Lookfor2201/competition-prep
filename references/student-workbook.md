@@ -2,15 +2,15 @@
 
 学生入训建档和队员统计使用这份在线工作簿。Skill 随目录一同分发时，各端均从此处读取同一地址。
 
-[金山文档工作簿](https://365.kdocs.cn/l/chmdPxgCxiQ5)
+[金山文档工作簿](https://365.kdocs.cn/l/TEAM_BOOK)
 
-学生入训使用已发布的[竞赛队员入训登记问卷](https://f.wps.cn/g/Ey5oc5al)，共 24 题。向学生提供此填写链接。教练使用[管理页面](https://f.wps.cn/ksform/m/result/20261216101606116864814)管理答卷。表单 ID 为 `20261216101606116864814`，收集 ID 为 `Ey5oc5al`。
+学生入训使用已发布的[竞赛队员入训登记问卷](https://f.wps.cn/g/INTAKE_SID)，共 24 题。向学生提供此填写链接。教练使用[管理页面](https://f.wps.cn/ksform/m/result/INTAKE_FORM_ID)管理答卷。表单 ID 为 `INTAKE_FORM_ID`，收集 ID 为 `INTAKE_SID`。
 
 表单收集队员编号、专业、年级、意向赛项及训练时段。三组技能题各记录对应赛项、类型、名称、0–4 级自评和实作证据，另可补充其他技能。第 23 题记录限时、返工或分歧中的实际行为。第 24 题为 1–5 分心理素质自评，暂时无法判断或没有类似经历时不计分。
 
 ## 提交后自动建档
 
-本机 Codex 每 12 小时运行一次[同步脚本](../scripts/sync_intake.py)并检查待评分记录。自动任务仅在本设备运行，迁移 Skill 时只保留一个写入端。需要设备在线、Codex 可运行、WPS 授权有效。脚本固定读取[问卷在线答卷汇总表](https://www.kdocs.cn/l/cnGD12IHxxsf)，并核对全部 24 个题目。此链接仅用于后台同步。更换汇总表时需同步修改脚本默认地址并先预览验证。
+本机 Codex 每 12 小时运行一次[同步脚本](../scripts/sync_intake.py)并检查待评分记录。自动任务仅在本设备运行，迁移 Skill 时只保留一个写入端。需要设备在线、Codex 可运行、WPS 授权有效。脚本固定读取[问卷在线答卷汇总表](https://www.kdocs.cn/l/INTAKE_SHEET)，并核对全部 24 个题目。此链接仅用于后台同步。更换汇总表时需同步修改脚本默认地址并先预览验证。
 
 执行 `python -B -X utf8 <Skill目录>/scripts/sync_intake.py --check-target` 预览，追加 `--apply` 才写入。WAITING_SOURCE 表示尚未发现数据源，EMPTY 表示表头匹配但暂无答卷。首次接通应核对实际答卷和写入回读结果。review 中的数字是汇总表行号。
 
@@ -50,7 +50,7 @@
 在文件资源管理器双击[一键连接入口](../scripts/connect-kdocs.cmd)。它会检查 CLI，缺少时通过 Git Bash 安装官方版本 2.9.0，首次未授权时引导完成 WPS 授权，最后读取已配置的工作簿进行验证。安装无需修改全局 PATH。也可在项目目录执行同一个入口流程。
 
 ```powershell
-& '.agents/skills/competition-prep/scripts/setup-kdocs.ps1' -Install -Connect
+& '.agents/skills/competition-team-manager/scripts/setup-kdocs.ps1' -Install -Connect
 ```
 
 授权后，后续会话用同一安装脚本检查路径，直接运行所需表格命令。Skill 不读取或展示凭证。涉及中文数据的写入参数保存为 UTF-8 JSON 文件，以 `--file <参数文件>` 传入对应的 CLI 命令。使用 `sheet get-range-data` 和 `sheet range-data-batch-update` 的参数以本机 CLI 帮助为准。
